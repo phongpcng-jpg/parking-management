@@ -13,6 +13,7 @@ import com.example.parking_management.entity.Vehicle;
 
 @Repository
 public interface VehicleRepository extends JpaRepository<Vehicle, Long> {
+
     @Query("""
         SELECT new com.example.parking_management.dto.response.VehicleResponse(
             v.id,
@@ -31,5 +32,8 @@ public interface VehicleRepository extends JpaRepository<Vehicle, Long> {
     Page<VehicleResponse> findAllByKeyword(
             @Param("keyword") String keyword,
             Pageable pageable
-);
+    );
+
+    boolean existsByLicensePlate(String licensePlate);
+    
 }
