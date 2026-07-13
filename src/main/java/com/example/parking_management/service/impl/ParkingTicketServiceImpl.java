@@ -1,12 +1,15 @@
 package com.example.parking_management.service.impl;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.example.parking_management.dto.request.TicketRequest;
 import com.example.parking_management.dto.response.TicketResponse;
+import com.example.parking_management.dto.response.TicketSummaryResponse;
 import com.example.parking_management.entity.ParkingTicket;
 import com.example.parking_management.entity.Vehicle;
 import com.example.parking_management.entity.Zone;
@@ -95,6 +98,20 @@ public class ParkingTicketServiceImpl implements IParkingTicketService {
                 .checkInTime(parkingTicket.getCheckInTime())
                 .checkOutTime(parkingTicket.getCheckOutTime())
                 .build();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<TicketSummaryResponse> getTodayTicketSummary() {
+
+        LocalDate today = LocalDate.now();
+
+        LocalDateTime start = today.atStartOfDay();
+
+        LocalDateTime end = today.plusDays(1).atStartOfDay();
+
+        return parkingTicketRepository.getTicketSummary(start, end);
+
     }
 
 }
