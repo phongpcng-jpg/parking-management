@@ -51,8 +51,8 @@ public class ParkingTicketController {
         );
     }
 
-        @GetMapping("/summary")
-        public ResponseEntity<ApiResponse<List<TicketSummaryResponse>>> getTodayTicketSummary() {
+    @GetMapping("/summary")
+    public ResponseEntity<ApiResponse<List<TicketSummaryResponse>>> getTodayTicketSummary() {
 
         List<TicketSummaryResponse> response =
                 parkingTicketService.getTodayTicketSummary();
@@ -60,6 +60,6 @@ public class ParkingTicketController {
         return ResponseEntity.ok(
                 ApiResponse.success(response)
         );
-        }
+    }
 
 }
