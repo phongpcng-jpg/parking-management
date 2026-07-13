@@ -11,8 +11,6 @@ import com.example.parking_management.entity.ParkingTicket;
 @Repository
 public interface ParkingTicketRepository extends JpaRepository<ParkingTicket, Long> {
 
-    Optional<ParkingTicket> findFirstByVehicleIdAndCheckOutTimeIsNullOrderByCheckInTimeDesc(
-            Long vehicleId
-    );
+    Optional<ParkingTicket> findByVehicleIdAndCheckOutTimeIsNull(Long vehicleId);
 
 }
