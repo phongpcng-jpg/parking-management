@@ -63,16 +63,11 @@ public class VehicleServiceImpl implements IVehicleService {
 
         Pageable pageable = PageRequest.of(page, size, sort);
 
-        // Repository sẽ được hoàn thiện ở phần 3
-        Page<Vehicle> vehiclePage = vehicleRepository.findAll(pageable);
-
-        List<VehicleResponse> responses = vehiclePage.getContent()
-                .stream()
-                .map(this::mapToResponse)
-                .toList();
+        Page<VehicleResponse> vehiclePage =
+                vehicleRepository.findAllByKeyword(keyword, pageable);
 
         return PageResponse.<VehicleResponse>builder()
-                .items(responses)
+                .items(vehiclePage.getContent())
                 .page(vehiclePage.getNumber())
                 .size(vehiclePage.getSize())
                 .totalItems(vehiclePage.getTotalElements())
